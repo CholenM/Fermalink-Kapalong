@@ -29,12 +29,12 @@ export default function Login() {
       <div className="w-full max-w-md rounded-3xl bg-white p-8 shadow-2xl">
         <div className="flex flex-col items-center text-center">
           <img
-            src="/fermalink-logo.svg"
+            src="/fermalink-logo.png"
             alt="Fermalink"
             className="h-16 w-16 rounded-2xl border border-slate-200 p-1.5 shadow-xs"
           />
           <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-slate-900">
-            Fermalink — Kapalong
+            <span className="text-orange-500">Fermalink</span> — Kapalong
           </h1>
           <p className="mt-1 text-sm text-slate-500">
             Sign in to monitor Kapalong Cooperative temperature loggers

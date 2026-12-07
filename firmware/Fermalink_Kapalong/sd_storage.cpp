@@ -31,9 +31,25 @@ static uint32_t countQueueLines() {
 }
 
 bool initSdStorage() {
+  pinMode(SD_CS, OUTPUT);
+  digitalWrite(SD_CS, HIGH);
+  pinMode(SD_MISO, INPUT_PULLUP);
+
   sdSPI.begin(SD_SCK, SD_MISO, SD_MOSI, SD_CS);
-  if (!SD.begin(SD_CS, sdSPI, 4000000)) {
-    Serial.println("[SD] MicroSD mount failed! Running without SD failsafe.");
+
+  // Mount at 1 MHz for reliable operation on 2.8" TFT onboard SD slots
+  // (falls back to 400 kHz if wiring/resistors need slower clock).
+  uint32_t mountedFreq = 1000000;
+  bool ok = SD.begin(SD_CS, sdSPI, mountedFreq);
+  if (!ok) {
+    Serial.println("[SD] 1 MHz mount failed; retrying at 400 kHz...");
+    mountedFreq = 400000;
+    ok = SD.begin(SD_CS, sdSPI, mountedFreq);
+  }
+
+  if (!ok) {
+    Serial.printf("[SD] MicroSD mount failed (CS=%d MOSI=%d MISO=%d SCK=%d). Running without SD failsafe.\n",
+                  SD_CS, SD_MOSI, SD_MISO, SD_SCK);
     sdReady = false;
     queuedCount = 0;
     return false;
@@ -50,8 +66,8 @@ bool initSdStorage() {
   sdReady = true;
   queuedCount = countQueueLines();
   uint64_t cardSizeMB = SD.cardSize() / (1024ULL * 1024ULL);
-  Serial.printf("[SD] Mounted (%llu MB). Queued offline readings: %lu\n",
-                cardSizeMB, (unsigned long)queuedCount);
+  Serial.printf("[SD] Mounted at %lu Hz (%llu MB). Queued offline readings: %lu\n",
+                (unsigned long)mountedFreq, cardSizeMB, (unsigned long)queuedCount);
   return true;
 }
 

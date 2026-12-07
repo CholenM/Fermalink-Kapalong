@@ -25,22 +25,17 @@ export default function Navbar({
           className="flex cursor-pointer items-center gap-2.5 text-left"
         >
           <img
-            src="/fermalink-logo.svg"
+            src="/fermalink-logo.png"
             alt="Fermalink"
             className="h-9 w-9 rounded-xl bg-white p-1 shadow-2xs"
           />
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-lg font-extrabold tracking-tight">
-                FERMALINK
-              </span>
-              <span className="rounded-md bg-white/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
-                Kapalong
-              </span>
-            </div>
-            <p className="text-[11px] text-emerald-100">
-              Single-Probe Temperature Monitoring
-            </p>
+          <div className="flex items-center gap-2">
+            <span className="text-lg font-extrabold tracking-tight text-orange-400">
+              FERMALINK
+            </span>
+            <span className="rounded-md bg-white/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+              Kapalong
+            </span>
           </div>
         </button>
 

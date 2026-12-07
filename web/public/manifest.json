@@ -8,9 +8,9 @@
   "theme_color": "#047838",
   "icons": [
     {
-      "src": "/fermalink-logo.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
+      "src": "/fermalink-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
     }
   ]
 }
