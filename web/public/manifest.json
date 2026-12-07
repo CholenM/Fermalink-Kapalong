@@ -1,0 +1,16 @@
+{
+  "name": "Fermalink — Kapalong Cooperative",
+  "short_name": "Fermalink",
+  "description": "Single-probe temperature monitoring dashboard for Kapalong Cooperative.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#047838",
+  "icons": [
+    {
+      "src": "/fermalink-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
