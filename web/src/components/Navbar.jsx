@@ -24,18 +24,25 @@ export default function Navbar({
           onClick={() => onNavigate("dashboard")}
           className="flex cursor-pointer items-center gap-2.5 text-left"
         >
-          <img
-            src="/fermalink-logo.png"
-            alt="Fermalink"
-            className="h-9 w-9 rounded-xl bg-white p-1 shadow-2xs"
-          />
-          <div className="flex items-center gap-2">
-            <span className="text-lg font-extrabold tracking-tight text-orange-400">
-              FERMALINK
-            </span>
-            <span className="rounded-md bg-white/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
-              Kapalong
-            </span>
+          <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-white p-1 shadow-xs">
+            <img
+              src="/fermalink-logo.png"
+              alt="Fermalink Logo"
+              className="h-full w-full object-contain"
+            />
+          </div>
+          <div>
+            <div className="flex items-center gap-2">
+              <h1 className="text-lg font-bold leading-tight tracking-tight text-white sm:text-xl">
+                Fermalink
+              </h1>
+              <span className="rounded-md bg-white/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                Kapalong
+              </span>
+            </div>
+            <p className="text-xs text-emerald-100/90">
+              Cacao Fermentation Monitor
+            </p>
           </div>
         </button>
 

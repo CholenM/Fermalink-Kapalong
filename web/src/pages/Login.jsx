@@ -25,19 +25,24 @@ export default function Login() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-900 p-4">
-      <div className="w-full max-w-md rounded-3xl bg-white p-8 shadow-2xl">
+    <div className="flex min-h-screen items-center justify-center bg-slate-100 px-4">
+      <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-lg">
         <div className="flex flex-col items-center text-center">
-          <img
-            src="/fermalink-logo.png"
-            alt="Fermalink"
-            className="h-16 w-16 rounded-2xl border border-slate-200 p-1.5 shadow-xs"
-          />
-          <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-slate-900">
-            <span className="text-orange-500">Fermalink</span> — Kapalong
-          </h1>
+          <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl border border-emerald-100 bg-emerald-50/40 p-2 shadow-xs">
+            <img
+              src="/fermalink-logo.png"
+              alt="Fermalink Logo"
+              className="h-full w-full object-contain"
+            />
+          </div>
+          <div className="mt-4 flex items-center gap-2">
+            <h1 className="text-2xl font-bold text-slate-900">Fermalink</h1>
+            <span className="rounded-md bg-emerald-50 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-emerald-700">
+              Kapalong
+            </span>
+          </div>
           <p className="mt-1 text-sm text-slate-500">
-            Sign in to monitor Kapalong Cooperative temperature loggers
+            Sign in to monitor cacao fermentation remotely
           </p>
         </div>
 
